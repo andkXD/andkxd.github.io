@@ -18,166 +18,7 @@
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"></noscript>
-<style>
-.scanline {
-  position: fixed; inset: 0; z-index: 2; pointer-events: none;
-  background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(255,255,255,0.007) 3px, rgba(255,255,255,0.007) 4px);
-}
-.project-detail { position: fixed; inset: 28px; z-index: 10; display: grid; grid-template-columns: 1fr 1.25fr; overflow: hidden; }
-.detail-topbar {
-  position: absolute; top: 0; left: 0; right: 0; height: 52px; display: flex; align-items: center;
-  justify-content: space-between; padding: 0 48px; border-bottom: 1px solid var(--border); z-index: 30;
-}
-.detail-back { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--muted); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color .2s; }
-.detail-back:hover { color: var(--white); }
-.detail-page-id { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.15em; }
-.detail-content { position: absolute; top: 52px; bottom: 48px; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1.25fr; overflow: hidden; }
-
-/* LEFT */
-.detail-left { display: flex; flex-direction: column; justify-content: center; padding: 48px 56px 48px 48px; border-right: 1px solid var(--border); animation: fadeInUp .8s ease both; overflow-y: auto; scrollbar-width: none; }
-.detail-left::-webkit-scrollbar { display: none; }
-.detail-category { font-size: .8rem; letter-spacing: .5em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px -0.08em; }
-.detail-title { font-size: clamp(2.8rem, 5.5vw, 5rem); font-weight: 300; letter-spacing: -4px; text-transform: uppercase; line-height: .88; margin: 0 0 36px -0.1em; color: var(--white); }
-.detail-quote { max-width: 38ch; margin: 0 0 24px; font-size: .95rem; font-weight: 300; line-height: 1.8; letter-spacing: .01em; color: var(--off-white); }
-.detail-quote::before { content: ''; display: block; width: 100%; max-width: 375px; height: .5px; background: var(--muted); margin-bottom: 20px; }
-.detail-quote-by { display: block; margin-top: 14px; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-body.theme-light .detail-quote::before { background: rgba(0,0,0,.35); }
-.detail-visit { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); font-size: .72rem; letter-spacing: .1em; padding: 10px 20px; border: 1px solid rgba(255,255,255,.2); width: fit-content; transition: background .25s, border-color .25s; }
-.detail-visit:hover { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.45); }
-.detail-cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.pf-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 26px; }
-.pf-links a { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
-.pf-links a:hover { color: var(--white); border-color: var(--muted); }
-
-/* RIGHT */
-.detail-right { position: relative; display: flex; flex-direction: column; min-height: 0; animation: fadeInUp .8s ease both .12s; }
-.pf-tabs { display: flex; flex-wrap: wrap; gap: 6px 26px; padding: 22px 48px 14px; border-bottom: 1px solid var(--border); flex: none; }
-.pf-tabs a { font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding-bottom: 4px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
-.pf-tabs a:hover, .pf-tabs a.on { color: var(--white); border-color: var(--white); }
-.pf-scroll {
-  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; scroll-behavior: smooth;
-  padding: 0 48px 56px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 32px), transparent 100%);
-          mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 32px), transparent 100%);
-}
-.pf-scroll::-webkit-scrollbar { display: none; }
-.pf-sec { padding: 44px 0 44px; content-visibility: auto; contain-intrinsic-size: auto 600px; }
-.pf-sec + .pf-sec { margin-top: 0; border-top: 1px solid var(--border); }
-.pf-h { display: flex; align-items: center; gap: 14px; margin: 0 0 26px; font-weight: 300; }
-.pf-h span { font-size: .6rem; letter-spacing: .25em; color: var(--muted); }
-.pf-h b { font-weight: 300; font-size: clamp(1.5rem, 2.6vw, 2.2rem); letter-spacing: -1.5px; text-transform: uppercase; color: var(--white); }
-.pf-sub { margin: 30px 0 12px; font-size: .6rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
-.pf-p { font-size: .8rem; line-height: 1.85; color: var(--dim); margin: 0 0 14px; }
-.pf-p strong { color: var(--off-white); font-weight: 400; }
-
-/* intro */
-.pf-intro { display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 28px; align-items: start; }
-.pf-photo { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border: 1px solid var(--border); filter: grayscale(1) contrast(1.05); transition: filter .5s; display: block; }
-.pf-photo:hover { filter: none; }
-.pf-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
-.pf-tags li { font-size: .66rem; letter-spacing: .06em; padding: 5px 10px; border: 1px solid var(--border); color: var(--off-white); }
-
-/* experience */
-
-/* projects */
-.pf-proj { padding: 22px 0; border-top: 1px solid var(--border); }
-.pf-proj:last-of-type { border-bottom: 1px solid var(--border); }
-.pf-proj header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
-.pf-proj h4 { margin: 0; font-size: 1.05rem; font-weight: 300; letter-spacing: .08em; text-transform: uppercase; color: var(--white); }
-.pf-proj header a { font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--border); transition: color .2s, border-color .2s; }
-.pf-proj header a:hover { color: var(--white); border-color: var(--white); }
-.pf-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 14px; }
-.pf-shots img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border: 1px solid var(--border); cursor: zoom-in; opacity: .92; transition: opacity .3s; }
-.pf-shots img:hover { opacity: 1; }
-
-/* photo grids */
-.pf-grid { columns: 3 150px; column-gap: 8px; }
-.pf-grid img { width: 100%; display: block; margin: 0 0 8px; break-inside: avoid; border: 1px solid var(--border); cursor: zoom-in; filter: grayscale(.7); transition: filter .4s; }
-.pf-grid img:hover { filter: none; }
-/* experience wheel */
-.xw-lead { margin: -8px 0 40px; font-size: .74rem; letter-spacing: .03em; color: var(--dim); }
-.xw { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; align-items: center; border-top: 1px solid var(--border); padding-top: 6px; }
-.xw-stage { position: relative; height: 340px; perspective: 900px; overflow: hidden; cursor: grab; touch-action: none; outline: none; user-select: none; -webkit-user-select: none; }
-.xw-stage.drag { cursor: grabbing; }
-.xw-stage:focus-visible { outline: 1px dashed var(--muted); outline-offset: 4px; }
-.xw-wheel { position: absolute; left: 0; right: 0; top: 50%; height: 0; transform-style: preserve-3d; }
-.xw-it { position: absolute; left: 0; right: 0; top: -24px; height: 48px; display: flex; align-items: center; gap: 16px; padding: 0 6px; font-size: 1.1rem; letter-spacing: .01em; white-space: nowrap; color: var(--dim); backface-visibility: hidden; will-change: transform, opacity; }
-.xw-it.on { color: var(--white); }
-.xw-it i { font-style: normal; font-size: .6rem; color: var(--muted); width: 22px; letter-spacing: .1em; }
-.xw-sel { position: absolute; left: 0; right: 0; top: 50%; height: 52px; margin-top: -26px; border-top: 1px solid var(--dim); border-bottom: 1px solid var(--dim); pointer-events: none; }
-.xw-sel::before, .xw-sel::after { content: ''; position: absolute; top: 50%; width: 6px; height: 6px; margin-top: -3px; background: var(--white); }
-.xw-sel::before { left: -3px; } .xw-sel::after { right: -3px; }
-.xw-det { min-height: 200px; display: flex; flex-direction: column; justify-content: center; }
-.xw-det .cat { font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
-.xw-det h3 { margin: 0 0 14px; font-weight: 400; font-size: 1.4rem; line-height: 1.25; color: var(--white); }
-.xw-det p { margin: 0; max-width: 340px; font-size: .76rem; line-height: 1.8; color: var(--dim); }
-.xw-det .row { display: flex; align-items: center; gap: 22px; margin-top: 26px; font-size: .6rem; letter-spacing: .2em; color: var(--muted); }
-.xw-det .row button { background: none; border: 0; padding: 4px 0; font: inherit; font-size: .66rem; letter-spacing: .08em; color: var(--dim); cursor: pointer; transition: color .2s; }
-.xw-det .row button:hover { color: var(--white); }
-.xw-det.sw > * { animation: xwIn .45s cubic-bezier(.2,.7,.2,1) both; }
-.xw-det.sw > *:nth-child(2) { animation-delay: .04s; } .xw-det.sw > *:nth-child(3) { animation-delay: .08s; } .xw-det.sw > *:nth-child(4) { animation-delay: .12s; }
-@keyframes xwIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (max-width: 900px) { .xw { grid-template-columns: 1fr; gap: 4px; } .xw-stage { height: 250px; } .xw-it { font-size: .98rem; } .xw-det { min-height: 190px; } }
-.pf-more { margin: 26px 0 0; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-.pf-cv { display: flex; justify-content: flex-start; padding-top: 30px; }
-
-/* lightbox */
-.pf-lb { position: fixed; inset: 0; z-index: 400; display: none; align-items: center; justify-content: center; padding: 40px; background: rgba(0,0,0,.92); cursor: zoom-out; }
-.pf-lb.on { display: flex; }
-.pf-lb img { max-width: 100%; max-height: 100%; object-fit: contain; }
-body.theme-light .pf-lb { background: rgba(242,240,235,.95); }
-
-
-/* visual archive (albums + photos + videos) */
-.av-tabs { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 4px 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-.av-tab { position: relative; background: none; border: 0; padding: 4px 0; font: inherit; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); cursor: pointer; transition: color .2s; }
-.av-tab small { margin-left: 7px; font-size: .55rem; letter-spacing: .08em; opacity: .7; }
-.av-tab::after { content: ''; position: absolute; left: 0; right: 0; bottom: -13px; height: 1px; background: var(--white); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
-.av-tab:hover, .av-tab.on { color: var(--white); }
-.av-tab.on::after { transform: scaleX(1); }
-.av-grid { columns: 3 150px; column-gap: 8px; }
-.av-it { position: relative; display: block; width: 100%; margin: 0 0 8px; padding: 0; break-inside: avoid; overflow: hidden; border: 1px solid var(--border); background: rgba(255,255,255,.03); cursor: zoom-in; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
-.av-it img, .av-it video { display: block; width: 100%; height: auto; filter: grayscale(.7); transition: filter .4s, transform .6s cubic-bezier(.2,.7,.2,1); }
-.av-it:hover img, .av-it:hover video, .av-it:focus-visible img, .av-it:focus-visible video { filter: none; transform: scale(1.03); }
-.av-it .vid { position: absolute; right: 8px; top: 7px; font-size: .55rem; letter-spacing: .14em; color: #fff; border: 1px solid rgba(255,255,255,.7); padding: 2px 6px; background: rgba(0,0,0,.45); }
-.av-it.ph { cursor: default; border-style: dashed; display: flex; align-items: center; justify-content: center; font-size: .58rem; letter-spacing: .2em; color: var(--muted); }
-.av-empty { margin: 14px 0 0; font-size: .62rem; letter-spacing: .12em; color: var(--muted); }
-.av-lb { position: fixed; inset: 0; z-index: 450; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: rgba(0,0,0,.94); color: #fff; opacity: 0; pointer-events: none; transition: opacity .3s; }
-.av-lb.on { opacity: 1; pointer-events: auto; }
-.av-lbh { display: flex; justify-content: space-between; padding: 26px 40px 0; font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.av-stage { display: flex; align-items: center; justify-content: center; min-height: 0; padding: 18px 40px; }
-.av-stage img, .av-stage video { max-width: 100%; max-height: 100%; object-fit: contain; display: block; border: 1px solid rgba(255,255,255,.18); }
-.av-lbb { display: flex; align-items: center; gap: 22px; margin: 0 40px 28px; padding: 11px 14px; border: 1px solid rgba(255,255,255,.55); font-size: .72rem; letter-spacing: .1em; }
-.av-lbb button { color: #fff; background: none; border: 0; font: inherit; letter-spacing: inherit; cursor: pointer; padding: 2px 0; transition: opacity .2s; }
-.av-lbb button:hover { opacity: .6; }
-.av-lbb .cap { flex: 1; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-body.theme-light .av-lb { background: rgba(242,240,235,.97); color: #111; }
-body.theme-light .av-lbb { border-color: rgba(0,0,0,.55); }
-body.theme-light .av-lbb button { color: #111; }
-body.theme-light .av-it { border-color: rgba(0,0,0,.15); }
-
-/* bottom bar */
-.detail-bottombar { position: absolute; bottom: 0; left: 0; right: 0; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; border-top: 1px solid var(--border); z-index: 30; }
-.detail-copyright { font-size: .63rem; color: var(--muted); letter-spacing: .08em; }
-.project-nav { display: flex; gap: 28px; }
-.project-nav a { font-size: .68rem; color: var(--muted); text-decoration: none; letter-spacing: .08em; transition: color .2s; }
-.project-nav a:hover { color: var(--white); }
-body.theme-light .detail-visit { color: #111; border-color: rgba(0,0,0,.3); }
-body.theme-light .detail-visit:hover { background: rgba(0,0,0,.05); border-color: rgba(0,0,0,.7); }
-body.theme-light .pf-photo, body.theme-light .pf-strip img, body.theme-light .pf-grid img { border-color: rgba(0,0,0,.15); }
-/* phone / tablet: the page scrolls normally (responsive.css makes .project-detail static) */
-@media (max-width: 900px) {
-  .pf-scroll { overflow: visible; -webkit-mask-image: none; mask-image: none; padding: 0 0 40px; }
-  .pf-tabs { padding: 18px 0 12px; }
-  .pf-intro { grid-template-columns: 1fr; gap: 20px; } .pf-photo { max-width: 240px; } .pf-sec { padding-top: 32px; } .xw-stage { touch-action: pan-y; }
-  .pf-grid { columns: 2 120px; }
-  .pf-lb { padding: 14px; }
-  .av-grid { columns: 2 120px; }
-  .av-lbh { padding: 18px 20px 0; } .av-stage { padding: 14px 20px; }
-  .av-lbb { margin: 0 20px calc(18px + env(safe-area-inset-bottom, 0px)); gap: 14px; flex-wrap: wrap; }
-  .av-lbb .cap { flex: 1 0 100%; order: -1; }
-}
-</style>
+<link rel="stylesheet" href="../assets/css/portfolio.css?v=1">
 <script>try{var t=localStorage.getItem("pw-theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/css/responsive.css">
 </head>
@@ -186,7 +27,7 @@ body.theme-light .pf-photo, body.theme-light .pf-strip img, body.theme-light .pf
 <div id="canvas-container"></div>
 <div class="screen-border"></div>
 
-<div class="project-detail">
+<div class="project-detail" id="pfRoot">
   <div class="detail-topbar">
     <a href="projects.html#portfolio" class="detail-back">← Projects</a>
     <span class="detail-page-id">01 | 05</span>
@@ -194,7 +35,7 @@ body.theme-light .pf-photo, body.theme-light .pf-strip img, body.theme-light .pf
 
   <div class="detail-content">
 
-    <!-- LEFT -->
+    <!-- LEFT (hidden while the Work view is open) -->
     <div class="detail-left">
       <p class="detail-category">Profile</p>
       <h1 class="detail-title">Portfolio</h1>
@@ -214,101 +55,31 @@ body.theme-light .pf-photo, body.theme-light .pf-strip img, body.theme-light .pf
       </nav>
     </div>
 
-    <!-- RIGHT: scrolling portfolio -->
-    <div class="detail-right">
+    <!-- RIGHT -->
+    <div class="detail-right pfk">
       <nav class="pf-tabs" id="pfTabs" aria-label="Sections">
-        <a href="#intro" class="on">Introduction</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#archive">Archive</a>
+        <div class="pf-main">
+          <a href="#intro" class="on">Introduction</a>
+          <a href="#experience">Experience</a>
+          <a href="#work">Work</a>
+        </div>
+        <div class="wk-tools" id="wkTools" hidden>
+          <div class="ch" id="wkChips" aria-label="Jump to"></div>
+          <button class="md" id="wkMode" type="button" aria-label="Switch between mosaic and gallery view">▤ <span>Gallery</span></button>
+        </div>
       </nav>
 
       <div class="pf-scroll" id="pfScroll">
+<section class="sec" id="intro"><div class="stat k"><span>● <b>ONLINE</b></span><span>SIG <b class="hexs" data-hex>3F·A9·0C</b></span><span>SEC 01</span><span class="r">PROFILE</span></div><div class="hx"><div><b>Introduction</b><small class="k">Perkenalan</small><div class="hz"></div></div></div><div class="ab"><div class="cb ph"><div class="in scan"><img src="../assets/img/portfolio/about.webp" alt="Portrait of Arya Satya Andhika Akbar" width="816" height="1000" decoding="async"></div><span class="k vt">SUBJECT — 001</span></div><div><p class="t">Information Systems undergraduate at Universitas Airlangga (2024–present). Born in Malang, now based in Surabaya. I build AI and IoT systems for urban traffic, from competition prototypes to team-built web platforms.</p><dl class="kv"><div><dt class="k">Craft</dt><dd>Problem solving · Computer literacy · Copywriting (research) · Public speaking · Graphic design</dd></div></dl><dl class="lr"><div><dt class="k">Indonesian</dt><dd>Native</dd><span class="seg"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></span></div><div><dt class="k">English</dt><dd>Fluent</dd><span class="seg"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u></span></div><div><dt class="k">Finnish</dt><dd>Basic</dd><span class="seg"><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u><u class=""></u></span></div></dl></div></div><div class="cb cnw"><div class="in"><div class="cap k"><span>CONSTELLATION — SAGITTARIUS</span><span>TOOLKIT · 08 NODES</span></div><div class="cn dk" aria-label="Tools drawn as the constellation Sagittarius"><svg aria-hidden="true"><line data-a="2" data-b="8" x1="67.0%" y1="30.48%" x2="80.03%" y2="12.17%"/><line data-a="2" data-b="1" x1="67.0%" y1="30.48%" x2="71.28%" y2="50.66%"/><line data-a="2" data-b="5" x1="67.0%" y1="30.48%" x2="52.8%" y2="36.52%"/><line data-a="1" data-b="3" x1="71.28%" y1="50.66%" x2="83.0%" y2="54.62%"/><line data-a="3" data-b="0" x1="83.0%" y1="54.62%" x2="67.66%" y2="70.85%"/><line data-a="1" data-b="0" x1="71.28%" y1="50.66%" x2="67.66%" y2="70.85%"/><line data-a="0" data-b="9" x1="67.66%" y1="70.85%" x2="71.94%" y2="82.08%"/><line data-a="1" data-b="5" x1="71.28%" y1="50.66%" x2="52.8%" y2="36.52%"/><line data-a="5" data-b="6" x1="52.8%" y1="36.52%" x2="39.61%" y2="49.21%"/><line data-a="5" data-b="4" x1="52.8%" y1="36.52%" x2="45.22%" y2="33.6%"/><line data-a="4" data-b="7" x1="45.22%" y1="33.6%" x2="36.14%" y2="39.64%"/><line data-a="7" data-b="6" x1="36.14%" y1="39.64%" x2="39.61%" y2="49.21%"/><line data-a="6" data-b="0" x1="39.61%" y1="49.21%" x2="67.66%" y2="70.85%"/><line data-a="4" data-b="10" x1="45.22%" y1="33.6%" x2="44.06%" y2="23.06%"/><line data-a="10" data-b="11" x1="44.06%" y1="23.06%" x2="41.2%" y2="21.12%"/><line data-a="11" data-b="12" x1="41.2%" y1="21.12%" x2="36.69%" y2="15.02%"/><line data-a="12" data-b="13" x1="36.69%" y1="15.02%" x2="34.27%" y2="11.83%"/><line data-a="13" data-b="14" x1="34.27%" y1="11.83%" x2="34.05%" y2="6.0%"/><line data-a="10" data-b="15" x1="44.06%" y1="23.06%" x2="47.8%" y2="21.26%"/><line data-a="15" data-b="16" x1="47.8%" y1="21.26%" x2="49.67%" y2="26.11%"/><line data-a="16" data-b="4" x1="49.67%" y1="26.11%" x2="45.22%" y2="33.6%"/><line data-a="4" data-b="17" x1="45.22%" y1="33.6%" x2="38.45%" y2="33.74%"/><line data-a="17" data-b="18" x1="38.45%" y1="33.74%" x2="33.06%" y2="31.66%"/><line data-a="18" data-b="19" x1="33.06%" y1="31.66%" x2="27.01%" y2="33.33%"/><line data-a="19" data-b="20" x1="27.01%" y1="33.33%" x2="17.0%" y2="38.6%"/><line data-a="20" data-b="21" x1="17.0%" y1="38.6%" x2="17.55%" y2="65.92%"/><line data-a="21" data-b="22" x1="17.55%" y1="65.92%" x2="21.62%" y2="85.9%"/><line data-a="6" data-b="23" x1="39.61%" y1="49.21%" x2="35.81%" y2="79.93%"/><line data-a="23" data-b="24" x1="35.81%" y1="79.93%" x2="36.69%" y2="92.0%"/></svg><span class="hn r" data-i="0" style="left:67.66%;top:70.85%" title="Kaus Australis"><i></i><span>PYTHON</span></span><span class="hn l" data-i="1" style="left:71.28%;top:50.66%" title="Kaus Media"><i></i><span>FASTAPI</span></span><span class="hn u" data-i="2" style="left:67.0%;top:30.48%" title="Kaus Borealis"><i></i><span>PHP</span></span><span class="hn r" data-i="3" style="left:83.0%;top:54.62%" title="Alnasl"><i></i><span>LEAFLET</span></span><span class="hn u" data-i="4" style="left:45.22%;top:33.6%" title="Nunki"><i></i><span>JAVASCRIPT</span></span><span class="hn d" data-i="5" style="left:52.8%;top:36.52%" title="Phi Sgr"><i></i><span>DOCKER</span></span><span class="hn l" data-i="6" style="left:39.61%;top:49.21%" title="Ascella"><i></i><span>GIT</span></span><span class="hn l" data-i="7" style="left:36.14%;top:39.64%" title="Tau Sgr"><i></i><span>LARAGON</span></span><span class="sd" style="left:80.03%;top:12.17%"></span><span class="sd" style="left:71.94%;top:82.08%"></span><span class="sd" style="left:44.06%;top:23.06%"></span><span class="sd" style="left:41.2%;top:21.12%"></span><span class="sd" style="left:36.69%;top:15.02%"></span><span class="sd" style="left:34.27%;top:11.83%"></span><span class="sd" style="left:34.05%;top:6.0%"></span><span class="sd" style="left:47.8%;top:21.26%"></span><span class="sd" style="left:49.67%;top:26.11%"></span><span class="sd" style="left:38.45%;top:33.74%"></span><span class="sd" style="left:33.06%;top:31.66%"></span><span class="sd" style="left:27.01%;top:33.33%"></span><span class="sd" style="left:17.0%;top:38.6%"></span><span class="sd" style="left:17.55%;top:65.92%"></span><span class="sd" style="left:21.62%;top:85.9%"></span><span class="sd" style="left:35.81%;top:79.93%"></span><span class="sd" style="left:36.69%;top:92.0%"></span></div><div class="cn mb" aria-hidden="true"><svg><line data-a="2" data-b="8" x1="55.48%" y1="30.62%" x2="68.12%" y2="11.46%"/><line data-a="2" data-b="1" x1="55.48%" y1="30.62%" x2="59.64%" y2="51.74%"/><line data-a="2" data-b="5" x1="55.48%" y1="30.62%" x2="41.72%" y2="36.94%"/><line data-a="1" data-b="3" x1="59.64%" y1="51.74%" x2="71.0%" y2="55.88%"/><line data-a="3" data-b="0" x1="71.0%" y1="55.88%" x2="56.12%" y2="72.86%"/><line data-a="1" data-b="0" x1="59.64%" y1="51.74%" x2="56.12%" y2="72.86%"/><line data-a="0" data-b="9" x1="56.12%" y1="72.86%" x2="60.28%" y2="84.62%"/><line data-a="1" data-b="5" x1="59.64%" y1="51.74%" x2="41.72%" y2="36.94%"/><line data-a="5" data-b="6" x1="41.72%" y1="36.94%" x2="28.92%" y2="50.22%"/><line data-a="5" data-b="4" x1="41.72%" y1="36.94%" x2="34.36%" y2="33.89%"/><line data-a="4" data-b="7" x1="34.36%" y1="33.89%" x2="25.56%" y2="40.2%"/><line data-a="7" data-b="6" x1="25.56%" y1="40.2%" x2="28.92%" y2="50.22%"/><line data-a="6" data-b="0" x1="28.92%" y1="50.22%" x2="56.12%" y2="72.86%"/><line data-a="4" data-b="10" x1="34.36%" y1="33.89%" x2="33.24%" y2="22.85%"/><line data-a="10" data-b="11" x1="33.24%" y1="22.85%" x2="30.47%" y2="20.82%"/><line data-a="11" data-b="12" x1="30.47%" y1="20.82%" x2="26.09%" y2="14.44%"/><line data-a="12" data-b="13" x1="26.09%" y1="14.44%" x2="23.75%" y2="11.1%"/><line data-a="13" data-b="14" x1="23.75%" y1="11.1%" x2="23.53%" y2="5.0%"/><line data-a="10" data-b="15" x1="33.24%" y1="22.85%" x2="36.87%" y2="20.97%"/><line data-a="15" data-b="16" x1="36.87%" y1="20.97%" x2="38.68%" y2="26.05%"/><line data-a="16" data-b="4" x1="38.68%" y1="26.05%" x2="34.36%" y2="33.89%"/><line data-a="4" data-b="17" x1="34.36%" y1="33.89%" x2="27.8%" y2="34.03%"/><line data-a="17" data-b="18" x1="27.8%" y1="34.03%" x2="22.57%" y2="31.85%"/><line data-a="18" data-b="19" x1="22.57%" y1="31.85%" x2="16.71%" y2="33.6%"/><line data-a="19" data-b="20" x1="16.71%" y1="33.6%" x2="7.0%" y2="39.11%"/><line data-a="20" data-b="21" x1="7.0%" y1="39.11%" x2="7.53%" y2="67.71%"/><line data-a="21" data-b="22" x1="7.53%" y1="67.71%" x2="11.48%" y2="88.61%"/><line data-a="6" data-b="23" x1="28.92%" y1="50.22%" x2="25.24%" y2="82.37%"/><line data-a="23" data-b="24" x1="25.24%" y1="82.37%" x2="26.09%" y2="95.0%"/></svg><span class="hn r" data-i="0" style="left:56.12%;top:72.86%" title="Kaus Australis"><i></i><span>PYTHON</span></span><span class="hn l" data-i="1" style="left:59.64%;top:51.74%" title="Kaus Media"><i></i><span>FASTAPI</span></span><span class="hn u" data-i="2" style="left:55.48%;top:30.62%" title="Kaus Borealis"><i></i><span>PHP</span></span><span class="hn r" data-i="3" style="left:71.0%;top:55.88%" title="Alnasl"><i></i><span>LEAFLET</span></span><span class="hn u" data-i="4" style="left:34.36%;top:33.89%" title="Nunki"><i></i><span>JAVASCRIPT</span></span><span class="hn d" data-i="5" style="left:41.72%;top:36.94%" title="Phi Sgr"><i></i><span>DOCKER</span></span><span class="hn l" data-i="6" style="left:28.92%;top:50.22%" title="Ascella"><i></i><span>GIT</span></span><span class="hn l" data-i="7" style="left:25.56%;top:40.2%" title="Tau Sgr"><i></i><span>LARAGON</span></span><span class="sd" style="left:68.12%;top:11.46%"></span><span class="sd" style="left:60.28%;top:84.62%"></span><span class="sd" style="left:33.24%;top:22.85%"></span><span class="sd" style="left:30.47%;top:20.82%"></span><span class="sd" style="left:26.09%;top:14.44%"></span><span class="sd" style="left:23.75%;top:11.1%"></span><span class="sd" style="left:23.53%;top:5.0%"></span><span class="sd" style="left:36.87%;top:20.97%"></span><span class="sd" style="left:38.68%;top:26.05%"></span><span class="sd" style="left:27.8%;top:34.03%"></span><span class="sd" style="left:22.57%;top:31.85%"></span><span class="sd" style="left:16.71%;top:33.6%"></span><span class="sd" style="left:7.0%;top:39.11%"></span><span class="sd" style="left:7.53%;top:67.71%"></span><span class="sd" style="left:11.48%;top:88.61%"></span><span class="sd" style="left:25.24%;top:82.37%"></span><span class="sd" style="left:26.09%;top:95.0%"></span></div></div></div></section>
+<section class="sec" id="experience"><div class="stat k"><span>● <b>ONLINE</b></span><span>SIG <b class="hexs" data-hex>3F·A9·0C</b></span><span>SEC 02</span><span class="r">08 ENTRIES</span></div><div class="hx"><div><b>Experience</b><small class="k">Pengalaman</small><div class="hz"></div></div></div><ul class="lg"><li class="open"><button class="hd" type="button" aria-expanded="true"><span class="k">EXP—001</span><b>Universitas Airlangga</b><span class="k">Campus</span><span class="pm" aria-hidden="true">+</span></button><div class="bd"><div><div class="in"><p>S1 Information Systems. Where most of this site, and most of my learning, happens now.</p><div class="cb ph0"><div class="in"><div class="in2">NO IMAGE<br>EXP—001</div></div></div></div></div></div></li><li><button class="hd" type="button" aria-expanded="false"><span class="k">EXP—002</span><b>HIMSI UNAIR</b><span class="k">Campus</span><span class="pm" aria-hidden="true">+</span></button><div class="bd"><div><div class="in"><p>Part of Himpunan Mahasiswa Sistem Informasi, the Information Systems student association.</p><div class="cb ph0"><div class="in"><div class="in2">NO IMAGE<br>EXP—002</div></div></div></div></div></div></li><li><button class="hd" type="button" aria-expanded="false"><span class="k">EXP—003</span><b>GDGoC UNAIR</b><span class="k">Campus</span><span class="pm" aria-hidden="true">+</span></button><div class="bd"><div><div class="in"><p>Google Developer Groups on Campus. Community experience in the field of education.</p><div class="cb ph0"><div class="in"><div class="in2">NO IMAGE<br>EXP—003</div></div></div></div></div></div></li><li><button class="hd" type="button" aria-expanded="false"><span class="k">EXP—004</span><b>Samsung Innovation Campus</b><span class="k">Program</span><span class="pm" aria-hidden="true">+</span></button><div class="bd"><div><div class="in"><p>Bootcamp Batch 7.</p><div class="cb"><div class="in scan"><img src="../assets/img/portfolio/exp-samsung.webp" alt="Samsung Innovation Campus" width="253" height="274" loading="lazy" decoding="async"></div></div></div></div></div></li><li><button class="hd" type="button" aria-expanded="false"><span class="k">EXP—005</span><b>Intel AI for Youth</b><span class="k">Program</span><span class="pm" aria-hidden="true">+</span></button><div class="bd"><div><div class="in"><p>Social Distancing Monitor, with JCI Prakarsa Muda.</p><div class="cb"><div class="in scan"><img src="../assets/img/portfolio/exp-intel.webp" alt="Intel AI for Youth" width="640" height="480" loading="lazy" decoding="async"></div></div></div></div></div></li><li><button class="hd" type="button" aria-expanded="false"><span class="k">EXP—006</span><b>Japan exchange</b><span class="k">Abroad</span><span class="pm" aria-hidden="true">+</span></button><div class="bd"><div><div class="in"><p>CCU Program, exchange student.</p><div class="cb"><div class="in scan"><img src="../assets/img/portfolio/exp-japan.webp" alt="Japan exchange" width="1400" height="630" loading="lazy" decoding="async"></div></div></div></div></div></li><li><button class="hd" type="button" aria-expanded="false"><span class="k">EXP—007</span><b>Korea exchange</b><span class="k">Abroad</span><span class="pm" aria-hidden="true">+</span></button><div class="bd"><div><div class="in"><p>Yonggang Middle School, exchange student program.</p><div class="cb"><div class="in scan"><img src="../assets/img/portfolio/exp-korea.webp" alt="Korea exchange" width="870" height="864" loading="lazy" decoding="async"></div></div></div></div></div></li><li><button class="hd" type="button" aria-expanded="false"><span class="k">EXP—008</span><b>SAIM Senior High</b><span class="k">Before</span><span class="pm" aria-hidden="true">+</span></button><div class="bd"><div><div class="in"><p>Sekolah Alam Insan Mulia.</p><div class="cb ph0"><div class="in"><div class="in2">NO IMAGE<br>EXP—008</div></div></div></div></div></div></li></ul></section>
+        <p class="open-work k"><a href="#work">Open Work: projects, achievements and archive →</a></p>
+      </div>
 
-        <section class="pf-sec" id="intro">
-          <h2 class="pf-h"><span>01</span><b>Introduction</b></h2>
-          <div class="pf-intro">
-            <img class="pf-photo" src="../assets/img/portfolio/about.webp" alt="Portrait of Arya Satya Andhika Akbar" width="816" height="1000" decoding="async">
-            <div>
-              <p class="pf-sub" style="margin-top:0">About</p>
-              <p class="pf-p">Information Systems undergraduate at Universitas Airlangga (2024–present). Born in Malang, now based in Surabaya. I build AI and IoT systems for urban traffic, from competition prototypes to team-built web platforms.</p>
-              <p class="pf-sub">Skills</p>
-              <ul class="pf-tags">
-                <li>Problem Solving</li><li>Computer Literacy</li><li>Copywriting (Research)</li><li>Public Speaking</li><li>Graphic Design</li>
-              </ul>
-              <ul class="pf-tags">
-                <li>Python</li><li>JavaScript</li><li>FastAPI</li><li>Leaflet</li><li>Docker</li><li>Laragon</li><li>Git</li><li>PHP</li>
-              </ul>
-              <p class="pf-sub">Languages</p>
-              <ul class="pf-tags">
-                <li>Indonesian · native</li><li>English · fluent</li><li>Finnish · basic</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section class="pf-sec" id="experience">
-          <h2 class="pf-h"><span>02</span><b>Experience</b></h2>
-          <p class="xw-lead">In general, these are my experiences.</p>
-          <div class="xw">
-            <div class="xw-stage" id="xwStage" tabindex="0" aria-label="Experience wheel"><div class="xw-wheel" id="xwWheel"></div><div class="xw-sel"></div></div>
-            <div class="xw-det" id="xwDet" aria-live="polite"></div>
-          </div>
-        </section>
-
-        <section class="pf-sec" id="projects">
-          <h2 class="pf-h"><span>03</span><b>Projects</b></h2>
-          <article class="pf-proj">
-            <header><h4>NERIC</h4><a href="https://github.com/andkXD/MSU-IREX-2026" target="_blank" rel="noopener">GitHub ↗</a></header>
-            <p class="pf-p">Neuromorphic-inspired adaptive traffic AI. Gold Medal and Best Tech Impact, MSU iReX 2026.</p>
-            <div class="pf-shots">
-              <img src="../assets/img/portfolio/proj-neric-1.webp" alt="NERIC WebSocket connection manager code" loading="lazy" decoding="async">
-              <img src="../assets/img/portfolio/proj-neric-2.webp" alt="NERIC spiking neuron model code" loading="lazy" decoding="async">
-            </div>
-          </article>
-          <article class="pf-proj">
-            <header><h4>SINAPSIS</h4><a href="https://github.com/AgilePemdigi-2026/SINAPSIS_K05" target="_blank" rel="noopener">GitHub ↗</a></header>
-            <p class="pf-p">Team traffic platform built on NERIC: Leaflet map, live simulation, JWT auth, 159 tests.</p>
-            <div class="pf-shots">
-              <img src="../assets/img/portfolio/proj-sinapsis-1.webp" alt="SINAPSIS live intersection simulation" loading="lazy" decoding="async">
-              <img src="../assets/img/portfolio/proj-sinapsis-2.webp" alt="SINAPSIS Leaflet city map" loading="lazy" decoding="async">
-            </div>
-          </article>
-          <article class="pf-proj">
-            <header><h4>Personal website</h4><a href="https://andkxd.github.io/" target="_blank" rel="noopener">Website ↗</a></header>
-            <p class="pf-p">This site: plain HTML, CSS and JavaScript with p5.js, GSAP and three.js.</p>
-            <div class="pf-shots">
-              <img src="../assets/img/portfolio/proj-web-1.webp" alt="Website home page" loading="lazy" decoding="async">
-              <img src="../assets/img/portfolio/proj-web-2.webp" alt="Website artwork page" loading="lazy" decoding="async">
-              <img src="../assets/img/portfolio/proj-web-3.webp" alt="Website portfolio page" loading="lazy" decoding="async">
-            </div>
-          </article>
-          <p class="pf-more">And so much more!</p>
-        </section>
-
-        <section class="pf-sec" id="achievements">
-          <h2 class="pf-h"><span>04</span><b>Achievements</b></h2>
-          <div class="pf-grid">
-            <img src="../assets/img/portfolio/ach-01.webp" alt="Achievement photo 1" loading="lazy" decoding="async">
-            <img src="../assets/img/portfolio/ach-02.webp" alt="Achievement photo 2" loading="lazy" decoding="async">
-            <img src="../assets/img/portfolio/ach-03.webp" alt="Achievement photo 3" loading="lazy" decoding="async">
-            <img src="../assets/img/portfolio/ach-06.webp" alt="Achievement photo 4" loading="lazy" decoding="async">
-            <img src="../assets/img/portfolio/ach-04.webp" alt="Achievement photo 5" loading="lazy" decoding="async">
-            <img src="../assets/img/portfolio/ach-05.webp" alt="Achievement photo 6" loading="lazy" decoding="async">
-            <img src="../assets/img/portfolio/ach-09.webp" alt="Achievement photo 7" loading="lazy" decoding="async">
-            <img src="../assets/img/portfolio/ach-07.webp" alt="Achievement photo 8" loading="lazy" decoding="async">
-            <img src="../assets/img/portfolio/ach-08.webp" alt="Achievement photo 9" loading="lazy" decoding="async">
-          </div>
-        </section>
-
-        <section class="pf-sec" id="archive">
-          <h2 class="pf-h"><span>05</span><b>Visual Archive</b></h2>
-          <div class="av-tabs" id="avTabs"></div>
-          <div class="av-grid" id="avGrid"></div>
-          <p class="av-empty" id="avEmpty" hidden>Photos and videos for this album are coming soon.</p>
-        </section>
-
+      <div class="wk" id="wk" data-m="m" hidden aria-label="Work: projects, achievements and archive">
+        <div class="mos" id="mos"></div>
+        <div class="gal" id="gal"></div>
+        <div class="hint k"><span>● SCROLL / DRAG →</span><span id="wkCnt">01 / 01</span></div>
+        <i class="pgb"><u></u></i>
       </div>
     </div>
   </div><!-- /detail-content -->
@@ -322,205 +93,11 @@ body.theme-light .pf-photo, body.theme-light .pf-strip img, body.theme-light .pf
   </div>
 </div><!-- /project-detail -->
 
-<div class="pf-lb" id="pfLb" role="dialog" aria-label="Photo"><img alt=""></div>
-
-<div class="av-lb" id="avLb" role="dialog" aria-modal="true" aria-label="Visual Archive">
-  <div class="av-lbh"><span id="lbK"></span><span id="lbN"></span></div>
-  <div class="av-stage" id="lbStage"></div>
-  <div class="av-lbb">
-    <span class="cap" id="lbCap"></span>
-    <button id="lbPrev" type="button">← Prev</button>
-    <button id="lbNext" type="button">Next →</button>
-    <button id="lbClose" type="button">Close ✕</button>
-  </div>
-</div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
 <script src="../assets/js/sketch.js"></script>
 <script src="../assets/js/archive-data.js"></script>
-<script>
-(function () {
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  // section tabs: smooth scroll inside the right column + highlight the section in view
-  const scroller = document.getElementById('pfScroll');
-  const tabs = Array.from(document.querySelectorAll('#pfTabs a'));
-  const secs = tabs.map(a => document.querySelector(a.getAttribute('href')));
-  tabs.forEach((a, i) => a.addEventListener('click', e => {
-    e.preventDefault();
-    const inner = scroller.scrollHeight > scroller.clientHeight + 2;   // desktop: the column scrolls; phone: the page does
-    if (inner) scroller.scrollTo({ top: secs[i].offsetTop - 8, behavior: 'smooth' });
-    else secs[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }));
-  function mark() {
-    const inner = scroller.scrollHeight > scroller.clientHeight + 2;
-    const y = inner ? scroller.scrollTop + 80 : 0;
-    let cur = 0;
-    secs.forEach((s, i) => { const top = inner ? s.offsetTop : s.getBoundingClientRect().top + scrollY - 120; if ((inner ? y : scrollY) >= top - 1) cur = i; });
-    tabs.forEach((a, i) => a.classList.toggle('on', i === cur));
-  }
-  scroller.addEventListener('scroll', mark, { passive: true });
-  addEventListener('scroll', mark, { passive: true });
-  mark();
-
-  // lightbox for every photo
-  const lb = document.getElementById('pfLb'), lbImg = lb.querySelector('img');
-  document.querySelectorAll('.pf-grid img, .pf-shots img').forEach(img => img.addEventListener('click', () => {
-    lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.classList.add('on');
-  }));
-  const close = () => lb.classList.remove('on');
-  lb.addEventListener('click', close);
-  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-
-  // ── Visual Archive: albums + photos + videos (data: assets/js/archive-data.js) ──
-  (function () {
-    const fix = it => { const o = typeof it === 'string' ? { src: it } : Object.assign({}, it);
-      o.src = '../' + o.src.replace(/^\/+/, ''); if (o.poster) o.poster = '../' + o.poster.replace(/^\/+/, '');
-      o.video = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(o.src); return o; };
-    const albums = (window.ARCHIVE || []).map(a => ({ id: a.id, name: a.name, items: (a.items || []).map(fix) }));
-    const all = { id: 'all', name: 'All', items: [].concat(...albums.map(a => a.items.map(x => Object.assign({ album: a.name }, x))), (window.ARCHIVE_UNSORTED || []).map(fix)) };
-    const views = [all].concat(albums);
-    const $ = id => document.getElementById(id), pad = n => String(n).padStart(2, '0');
-    const grid = $('avGrid'), tabs = $('avTabs'), lb = $('avLb'), stage = $('lbStage');
-    if (!grid) return;
-    const fine = matchMedia('(hover: hover) and (pointer: fine)');
-    let cur = 0, idx = 0, lastFocus = null;
-
-    function drawTabs() {
-      tabs.innerHTML = '';
-      views.forEach((a, i) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'av-tab' + (i === cur ? ' on' : '');
-        b.innerHTML = a.name + '<small>' + pad(a.items.length) + '</small>';
-        b.onclick = () => { cur = i; show(); };
-        tabs.appendChild(b);
-      });
-    }
-    function show() {
-      drawTabs();
-      const v = views[cur]; $('avEmpty').hidden = v.items.length > 0; grid.innerHTML = '';
-      if (!v.items.length) { [1.5, .75, 1, 1.33].forEach(r => { const d = document.createElement('div'); d.className = 'av-it ph'; d.style.aspectRatio = r; d.textContent = 'COMING SOON'; grid.appendChild(d); }); return; }
-      v.items.forEach((it, i) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'av-it';
-        b.setAttribute('aria-label', (it.caption || v.name) + ' ' + (i + 1));
-        if (it.w && it.h) b.style.aspectRatio = it.w + ' / ' + it.h;
-        let m;
-        if (it.video) {
-          m = document.createElement('video'); m.muted = true; m.loop = true; m.playsInline = true; m.preload = 'metadata';
-          m.src = it.src + '#t=0.1'; if (it.poster) m.poster = it.poster;
-          if (fine.matches) { b.onmouseenter = () => m.play().catch(() => {}); b.onmouseleave = () => { m.pause(); m.currentTime = 0.1; }; }
-          b.insertAdjacentHTML('beforeend', '<span class="vid">VIDEO</span>');
-        } else { m = document.createElement('img'); m.src = it.src; m.alt = it.caption || ('Archive photo ' + (i + 1)); m.loading = 'lazy'; m.decoding = 'async'; }
-        b.prepend(m); b.onclick = () => open(i); grid.appendChild(b);
-      });
-    }
-    function open(i) {
-      const v = views[cur], n = v.items.length; if (!n) return;
-      if (!lb.classList.contains('on')) lastFocus = document.activeElement;
-      idx = (i + n) % n; const it = v.items[idx]; stage.innerHTML = '';
-      const m = document.createElement(it.video ? 'video' : 'img');
-      if (it.video) { m.controls = true; m.autoplay = true; m.playsInline = true; m.loop = true; if (it.poster) m.poster = it.poster; }
-      else m.alt = it.caption || '';
-      m.src = it.src; stage.appendChild(m);
-      $('lbK').textContent = it.album || (cur ? v.name : 'Visual Archive');
-      $('lbN').textContent = pad(idx + 1) + ' / ' + pad(n);
-      $('lbCap').textContent = it.caption || '';
-      lb.classList.add('on'); $('lbClose').focus({ preventScroll: true });
-      const nx = v.items[(idx + 1) % n]; if (nx && !nx.video) new Image().src = nx.src;
-    }
-    function close() { lb.classList.remove('on'); stage.innerHTML = ''; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
-    $('lbPrev').onclick = () => open(idx - 1); $('lbNext').onclick = () => open(idx + 1); $('lbClose').onclick = close;
-    lb.addEventListener('click', e => { if (e.target === lb || e.target === stage) close(); });
-    addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') open(idx + 1); else if (e.key === 'ArrowLeft') open(idx - 1); });
-    let sx = null;
-    lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) open(idx + (dx < 0 ? 1 : -1)); }, { passive: true });
-    show();
-  })();
-})();
-</script>
-<script>
-// ── Experience wheel: drag, scroll (one step per notch), click, arrow keys ──
-(function () {
-  const DATA = [
-    ['Universitas Airlangga', 'Campus', 'S1 Information Systems. Where most of this site, and most of my learning, happens now.'],
-    ['HIMSI UNAIR', 'Campus', 'Part of Himpunan Mahasiswa Sistem Informasi, the Information Systems student association.'],
-    ['GDGoC UNAIR', 'Campus', 'Google Developer Groups on Campus. Community experience in the field of education.'],
-    ['Samsung Innovation Campus', 'Program', 'Bootcamp Batch 7.'],
-    ['Intel AI for Youth', 'Program', 'Social Distancing Monitor, with JCI Prakarsa Muda.'],
-    ['Japan exchange', 'Abroad', 'CCU Program, exchange student.'],
-    ['Korea exchange', 'Abroad', 'Yonggang Middle School, exchange student program.'],
-    ['SAIM Senior High', 'Before', 'Sekolah Alam Insan Mulia.']
-  ];
-  const stage = document.getElementById('xwStage'), wheel = document.getElementById('xwWheel'), det = document.getElementById('xwDet');
-  if (!stage) return;
-  const N = DATA.length, STEP = 26, MAX = (N - 1) * STEP, pad = n => String(n).padStart(2, '0');
-  let R = 130, rot = 0, vel = 0, tw = null, cur = 0, acc = 0, lockT = -1e4, accT = -1e4, dragging = false, lastY = 0, lastT = 0, moved = 0, active = -1, running = false;
-  const items = DATA.map((d, i) => { const e = document.createElement('div'); e.className = 'xw-it'; e.innerHTML = '<i>' + pad(i + 1) + '</i><span></span>'; e.lastChild.textContent = d[0]; wheel.appendChild(e); return e; });
-  const cl = v => Math.max(0, Math.min(N - 1, v)), ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function size() { R = Math.round((stage.clientHeight || 340) / 2.75); kick(); }
-  function draw() {
-    wheel.style.transform = 'translateZ(' + (-R) + 'px)';
-    let near = 0, best = 999;
-    items.forEach((e, i) => {
-      const a = i * STEP - rot, aa = Math.abs(a);
-      if (aa < best) { best = aa; near = i; }
-      if (aa > 100) { e.style.visibility = 'hidden'; return; }
-      e.style.visibility = 'visible';
-      e.style.transform = 'rotateX(' + (-a) + 'deg) translateZ(' + R + 'px)';
-      e.style.opacity = Math.max(0, 1 - aa / 84).toFixed(3);
-    });
-    if (near !== active) { active = near; items.forEach((e, i) => e.classList.toggle('on', i === near)); show(near); }
-  }
-  function show(i) {
-    const d = DATA[i];
-    det.innerHTML = '<div class="cat"></div><h3></h3><p></p><div class="row"><button type="button" data-d="-1">← Prev</button><span>' + pad(i + 1) + ' / ' + pad(N) + '</span><button type="button" data-d="1">Next →</button></div>';
-    det.children[0].textContent = d[1]; det.children[1].textContent = d[0]; det.children[2].textContent = d[2];
-    if (!reduce) { det.classList.remove('sw'); void det.offsetWidth; det.classList.add('sw'); }
-  }
-  function tween(to, dur) { if (reduce) { rot = to; tw = null; kick(); return; } tw = { from: rot, to: to, t0: performance.now(), dur: dur }; kick(); }
-  function goTo(i) { cur = cl(i); vel = 0; tween(cur * STEP, 720); }
-  function snap() { cur = cl(Math.round(rot / STEP)); tween(cur * STEP, 520); }
-  function kick() { if (!running) { running = true; requestAnimationFrame(loop); } }
-  function loop() {
-    if (!dragging) {
-      if (Math.abs(vel) > .04) { rot += vel; vel *= .92; if (rot < 0 || rot > MAX || Math.abs(vel) <= .04) { vel = 0; snap(); } }
-      else if (tw) { const p = Math.min(1, (performance.now() - tw.t0) / tw.dur); rot = tw.from + (tw.to - tw.from) * ease(p); if (p >= 1) tw = null; }
-    }
-    draw();
-    if (dragging || tw || Math.abs(vel) > .04) requestAnimationFrame(loop); else running = false;
-  }
-  stage.addEventListener('pointerdown', e => { dragging = true; moved = 0; lastY = e.clientY; lastT = performance.now(); vel = 0; tw = null; stage.classList.add('drag'); if (e.pointerType !== 'touch') stage.setPointerCapture(e.pointerId); kick(); });
-  stage.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const dy = e.clientY - lastY, now = performance.now(), dt = Math.max(1, now - lastT); moved += Math.abs(dy);
-    let dr = -dy * 180 / (Math.PI * R); if ((rot < 0 && dr < 0) || (rot > MAX && dr > 0)) dr *= .35;
-    rot += dr; vel = Math.max(-2.2, Math.min(2.2, vel * .6 + (dr / dt * 16) * .4)); lastY = e.clientY; lastT = now;
-  });
-  function up() { if (!dragging) return; dragging = false; stage.classList.remove('drag'); if (Math.abs(vel) < .3) { vel = 0; snap(); } kick(); }
-  stage.addEventListener('pointerup', e => {
-    const was = dragging; up();
-    if (was && moved <= 6) { const hit = document.elementsFromPoint(e.clientX, e.clientY).map(n => n.closest && n.closest('.xw-it')).find(Boolean); if (hit) goTo(items.indexOf(hit)); }
-  });
-  stage.addEventListener('pointercancel', up);
-  stage.addEventListener('wheel', e => {
-    const now = performance.now(), d = e.deltaY > 0 ? 1 : -1;
-    if (now - lockT < 760) { e.preventDefault(); return; }       // one step at a time
-    if (cl(cur + d) === cur) return;                              // at either end: let the page scroll
-    e.preventDefault();
-    if (now - accT > 200) acc = 0; accT = now; acc += e.deltaY;
-    if (Math.abs(acc) >= 28) { acc = 0; lockT = now; goTo(cur + d); }
-  }, { passive: false });
-  stage.addEventListener('keydown', e => {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); goTo(cur + 1); }
-    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); goTo(cur - 1); }
-  });
-  det.addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b) goTo(cur + Number(b.dataset.d)); });
-  addEventListener('resize', size);
-  size(); draw();
-})();
-</script>
+<script src="../assets/js/portfolio-data.js?v=1"></script>
+<script src="../assets/js/portfolio.js?v=1"></script>
 <script src="../assets/js/arrows.js"></script>
 <script src="../assets/js/audio.js"></script>
 <script src="../assets/js/theme.js"></script>
