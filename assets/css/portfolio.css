@@ -165,8 +165,7 @@ body.theme-light .pfk { --fg: #111; --bg: #f2f0eb; --pn: #ebe8e1; --fgc: 17,17,1
 .sh i { display: none; }
 .cols { flex: 0 0 auto; display: flex; flex-direction: column; height: 100%; }
 .cr { flex: 1; min-height: 0; display: flex; }
-.rib { flex: 0 0 28px; width: 0; min-width: 100%; overflow: hidden; border-bottom: 1px solid var(--ln); display: flex; align-items: center; color: var(--dd); font-size: 10px; letter-spacing: .3em; }
-.cl { flex: 0 0 auto; min-width: 0; overflow: hidden; height: 100%; width: calc((var(--H) - 28px) / 4 * var(--w)); display: flex; flex-direction: column; border-right: 1px solid var(--ln); }
+.cl { flex: 0 0 auto; min-width: 0; overflow: hidden; height: 100%; width: calc(var(--H) / 4 * var(--w)); display: flex; flex-direction: column; border-right: 1px solid var(--ln); }
 .ec { background: radial-gradient(circle, rgba(var(--fgc), .1) 1px, transparent 1.4px) 0 0 / 18px 18px, var(--bg); border-bottom: 1px solid var(--ln); min-height: 0; overflow: hidden; display: flex; align-items: center; }
 .ec:last-child { border-bottom: 0; }
 .ec.mv .mq { font-size: calc(var(--H) * .04); opacity: .4; letter-spacing: .12em; }

@@ -98,8 +98,7 @@
   function buildMosaic() {
     let html = '';
     SEC.forEach((s, si) => {
-      const rib = (s.name + '  ·  ' + pad(s.items.length) + '  ·  ').repeat(10);
-      html += '<div class="sc" data-s="' + si + '">' + hdr(s) + '<div class="cols"><div class="rib"><div class="mq" data-r="0" style="--d:160s"><span>' + rib + '</span><span>' + rib + '</span></div></div><div class="cr">';
+      html += '<div class="sc" data-s="' + si + '">' + hdr(s) + '<div class="cols"><div class="cr">';
       const seq = s.id === 'projects' ? [6, 7, 6] : [1, 0, 2, 3, 5, 4, 2, 0, 1, 3];
       let j = 0, n = 0;
       while (j < s.items.length) {
