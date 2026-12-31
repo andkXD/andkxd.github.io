@@ -29,7 +29,7 @@
 
   /* ── scenes ── */
   const scenes = $$('.hv-s').map(el => { const [a, b] = el.dataset.r.split(',').map(Number); return { el, a, b }; });
-  const hero = $('#s-hero'), bigc = $('.sc-bigc'), small = $('.sc-smallc'), tl = $('.sc-tl'), mq = $('#s-hero > .sc-mq'), cue = $('.hx-cue');
+  const hero = $('#s-hero'), bigc = $('.sc-bigc'), small = $('.sc-smallc'), tl = $('.sc-tl'), mq = $('#s-hero > .sc-mq'), mqIn = $('.sc-bigc .sc-mq'), cue = $('.hx-cue');
 
   // statements → words
   const stEls = ['#stA', '#stB'].map(sel => {
@@ -109,7 +109,9 @@
     // hero: pieces leave at different speeds, marquee drifts sideways
     const hp = ramp(S, 0, 1.3);
     bigc.style.transform = 'translateY(' + (-hp * 42 * vh / 100) + 'px)'; small.style.transform = 'translateY(' + (-hp * 78 * vh / 100) + 'px)';
-    tl.style.transform = 'translateY(' + (-hp * 20 * vh / 100) + 'px)'; mq.style.transform = 'translateX(' + (-hp * 22 * vw / 100) + 'px)'; cue.style.opacity = 1 - ramp(S, 0, .25);
+    tl.style.transform = 'translateY(' + (-hp * 20 * vh / 100) + 'px)'; mq.style.transform = 'translateX(' + (-hp * 22 * vw / 100) + 'px)';
+    // the outlined copy inside the card is a "window" onto the big marquee: undo the card's own move so it stays glued to the solid text
+    mqIn.style.transform = 'translate(' + (-hp * 22 * vw / 100) + 'px,' + (hp * 42 * vh / 100) + 'px)'; cue.style.opacity = 1 - ramp(S, 0, .25);
     // statements: word by word
     stEls.forEach((st, k) => {
       const n = st.ws.length, span = st.b - st.a;
